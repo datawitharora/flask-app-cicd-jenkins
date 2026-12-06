@@ -6,7 +6,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
-    res.send('Hello from the frontend server! with Jenkins ');
+    res.send('Hello from the frontend server! with Jenkins updated3 ');
 });
 
 app.post('/submit', async (req, res) => {
