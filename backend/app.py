@@ -5,6 +5,7 @@ app = Flask(__name__)
 CORS(app)
 
 @app.route('/process', methods=['POST'])
+@app.route('/submit', methods=['POST'])
 def process_data():
     try:
         data = request.get_json(silent=True) or request.form.to_dict()
@@ -18,5 +19,5 @@ def process_data():
         return jsonify({"status": "error", "message": str(e)}), 500
 
 if __name__ == '__main__':    
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=5000)
     
