@@ -1,19 +1,19 @@
 pipeline {
     agent any
+
     stages {
-        stage('Pull Latest Code') {
+        stage('Deploy Express Frontend') {
             steps {
-                sh "sudo -u ubuntu bash -c 'cd /home/ubuntu/assignment5/frontend && git pull origin main'"
-            }
-        }
-        stage('Install Dependencies') {
-            steps {
-                sh "sudo -u ubuntu bash -c 'cd /home/ubuntu/assignment5/frontend && npm install'"
-            }
-        }
-        stage('Restart Express Frontend') {
-            steps {
-                sh "sudo -u ubuntu pm2 restart express-frontend"
+                sh '''
+                    ssh -o StrictHostKeyChecking=no ubuntu@34.229.83.72 '
+                        cd ~/flask-app-cicd-jenkins &&
+                        git fetch origin main &&
+                        git reset --hard origin/main &&
+                        cd frontend &&
+                        npm install &&
+                        pm2 restart express-frontend
+                    '
+                '''
             }
         }
     }
